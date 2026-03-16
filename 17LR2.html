@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Работающие события</title>
+    <style>
+        body { font-family: Arial; margin: 20px; }
+        div { margin: 10px 0; padding: 10px; border: 1px solid #ccc; }
+        button { margin: 5px; padding: 10px;  background-color: #142633; color: white;}
+        input { padding: 5px; margin: 5px; }
+        .drag { 
+            background: #142633; 
+            color: white; 
+            width: 100px; 
+            padding: 10px; 
+            cursor: grab;
+            margin: 10px;
+        }
+        .drop { 
+            border: 2px dashed rgb(249, 0, 0); 
+            width: 200px; 
+            height: 100px; 
+            padding: 10px;
+            margin: 10px;
+        }
+        .dragging {
+            opacity: 0.5;
+            
+        }
+        
+    </style>
+</head>
+<body>
+    <h1>Простые рабочие события</h1>
+
+    <!-- 1. События мыши -->
+    <div>
+        <h3>1. Мышь</h3>
+        <button onclick="alert('Клик сработал!')">Кликни меня</button>
+        <div onmouseover="this.style.background='yellow'" onmouseout="this.style.background='white'" style="padding:10px;border:1px solid gray;">
+            Наведи курсор
+        </div>
+    </div>
+
+    <!-- 2. События клавиатуры -->
+    <div>
+        <h3>2. Клавиатура</h3>
+        <input type="text" onkeydown="document.getElementById('keyInfo').innerHTML = 'Нажата клавиша: ' + event.key">
+        <div id="keyInfo">Информация о клавишах</div>
+    </div>
+
+    <!-- 3. Drag&Drop -->
+    <div>
+        <h3>3. Drag&Drop</h3>
+        <div class="drag" draggable="true" id="dragElement">Перетащи меня</div>
+        <div class="drop" id="dropZone">Брось сюда</div>
+        <div id="dropInfo">Статус: готов к перетаскиванию</div>
+    </div>
+
+    <!-- 4. События указателя -->
+    <div>
+        <h3>4. Указатель</h3>
+        <div onpointermove="document.getElementById('coord').innerHTML = 'X: ' + event.offsetX + ' Y: ' + event.offsetY" style="height:100px;border:1px solid blue;">
+            Двигай курсором здесь
+        </div>
+        <div id="coord">Координаты появятся здесь</div>
+    </div>
+
+    <!-- 5. Прокрутка -->
+    <div>
+        <h3>5. Прокрутка</h3>
+        <div onscroll="document.getElementById('scrollPos').innerHTML = 'Прокручено: ' + this.scrollTop + 'px'" style="height:100px;overflow-y:scroll;border:1px solid green;">
+            <div style="height:300px;">Прокручивай этот текст вниз</div>
+        </div>
+        <div id="scrollPos">Позиция прокрутки</div>
+    </div>
+
+    <!-- 6. Таймер -->
+    <div>
+        <h3>6. Таймер</h3>
+        <div id="time">0</div>
+        <button onclick="startTimer()">Старт</button>
+        <button onclick="stopTimer()">Стоп</button>
+    </div>
+
+    <script>
+        // Таймер
+        let timer;
+        let seconds = 0;
+        
+        function startTimer() {
+            timer = setInterval(function() {
+                seconds++;
+                document.getElementById('time').innerHTML = seconds;
+            }, 1000);
+        }
+        
+        function stopTimer() {
+            clearInterval(timer);
+        }
+        
+        // Drag&Drop - исправленная версия
+        const dragElement = document.getElementById('dragElement');
+        const dropZone = document.getElementById('dropZone');
+        const dropInfo = document.getElementById('dropInfo');
+        
+        dragElement.addEventListener('dragstart', function(e) {
+            e.dataTransfer.setData('text/plain', 'drag');
+            this.classList.add('dragging');
+            dropInfo.textContent = 'Статус: перетаскивание началось';
+        });
+        
+        dragElement.addEventListener('dragend', function() {
+            this.classList.remove('dragging');
+        });
+        
+        dropZone.addEventListener('dragover', function(e) {
+            e.preventDefault();
+            this.style.background = 'lightyellow';
+        });
+        
+        dropZone.addEventListener('dragleave', function() {
+            this.style.background = '';
+        });
+        
+        dropZone.addEventListener('drop', function(e) {
+            e.preventDefault();
+            this.style.background = 'lightgreen';
+            
+            // Создаем копию элемента внутри зоны
+            const clonedElement = dragElement.cloneNode(true);
+            clonedElement.style.cursor = 'default';
+            clonedElement.draggable = false;
+            clonedElement.textContent = 'Я внутри зоны!';
+            
+            this.innerHTML = '';
+            this.appendChild(clonedElement);
+            
+            dropInfo.textContent = 'Статус: элемент успешно перемещен в зону!';
+            
+            setTimeout(() => {
+                this.style.background = '';
+            }, 1000);
+        });
+    </script>
+    <a href="17LR.html">Вернуться назад</a>
+</body>
+</html>

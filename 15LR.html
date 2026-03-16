@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Объекты в JavaScript</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f0f8ff;
+            color: #333;
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            padding-bottom: 10px;
+            
+        }
+        .example {
+            background: white;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #3498db;
+            margin-top: 0;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #eee;
+        }
+        .code {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 12px;
+            border-radius: 5px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+            overflow-x: auto;
+        }
+        .result {
+            background: #e8f4fc;
+            padding: 12px;
+            border-radius: 5px;
+            margin-top: 10px;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+        }
+        .comment {
+            color: #7f8c8d;
+            font-style: italic;
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>Объекты в JavaScript</h1>
+
+    <div class="example">
+        <h2>1. Создание объектов</h2>
+        <div class="code">// Конструктор
+let user1 = new Object();
+user1.name = "Петр";
+
+// Литерал объекта
+let user2 = {};
+user2.name = "Мария";</div>
+        <div class="result" id="output1"></div>
+    </div>
+
+    <div class="example">
+        <h2>2. Доступ к свойствам</h2>
+        <div class="code">let person = {name: "Иван", age: 30};
+
+// Через точку
+console.log(person.name);
+
+// Через скобки
+console.log(person["age"]);
+
+// Через переменную
+let key = "name";
+console.log(person[key]);</div>
+        <div class="result" id="output2"></div>
+    </div>
+
+    <div class="example">
+        <h2>3. Удаление свойств (delete)</h2>
+        <div class="code">const book = {
+  title: 'Война и мир',
+  author: 'Лев Толстой',
+  pages: 1274,
+  isFinished: true
+};
+
+delete book.isFinished;
+delete book['pages'];</div>
+        <div class="result" id="output3"></div>
+    </div>
+
+    <div class="example">
+        <h2>4. Проверка свойств (in)</h2>
+        <div class="code">let cap = {color: "Red", volume: 500};
+
+console.log("volume" in cap); // true
+console.log("weight" in cap); // false</div>
+        <div class="result" id="output4"></div>
+    </div>
+
+    <div class="example">
+        <h2>5. Перебор свойств (for...in)</h2>
+        <div class="code">let cap = {
+  color: "Red",
+  volume: 300,
+  hasImage: true
+};
+
+for (let key in cap) {
+  console.log(key + ": " + cap[key]);
+}</div>
+        <div class="result" id="output5"></div>
+    </div>
+
+    <script>
+        // Функция для вывода в блок результата
+        function logToOutput(id, message) {
+            document.getElementById(id).textContent += message + '\n';
+        }
+
+        // Пример 1: Создание объектов
+        (function() {
+            let user1 = new Object();
+            user1.name = "Петр";
+            
+            let user2 = {};
+            user2.name = "Мария";
+            
+            logToOutput('output1', 'user1: ' + JSON.stringify(user1));
+            logToOutput('output1', 'user2: ' + JSON.stringify(user2));
+        })();
+
+        // Пример 2: Доступ к свойствам
+        (function() {
+            let person = {name: "Иван", age: 30};
+            
+            logToOutput('output2', 'person.name: ' + person.name);
+            logToOutput('output2', 'person["age"]: ' + person["age"]);
+            
+            let key = "name";
+            logToOutput('output2', 'person[key]: ' + person[key]);
+        })();
+
+        // Пример 3: Удаление свойств
+        (function() {
+            const book = {
+                title: 'Война и мир',
+                author: 'Лев Толстой',
+                pages: 1274,
+                isFinished: true
+            };
+            
+            logToOutput('output3', 'До удаления:');
+            logToOutput('output3', JSON.stringify(book, null, 2));
+            
+            delete book.isFinished;
+            delete book['pages'];
+            
+            logToOutput('output3', '\nПосле удаления:');
+            logToOutput('output3', JSON.stringify(book, null, 2));
+        })();
+
+        // Пример 4: Проверка свойств
+        (function() {
+            let cap = {color: "Red", volume: 500};
+            
+            logToOutput('output4', '"volume" in cap: ' + ("volume" in cap));
+            logToOutput('output4', '"weight" in cap: ' + ("weight" in cap));
+        })();
+
+        // Пример 5: Перебор свойств
+        (function() {
+            let cap = {
+                color: "Red",
+                volume: 300,
+                hasImage: true
+            };
+            
+            for (let key in cap) {
+                logToOutput('output5', key + ": " + cap[key]);
+            }
+        })();
+    </script>
+</body>
+</html>

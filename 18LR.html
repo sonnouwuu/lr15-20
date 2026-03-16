@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Форма регистрации</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #afbbe7 0%, #ae92cb 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            display: flex;
+            max-width: 1200px;
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(148, 145, 145, 0.1);
+            overflow: hidden;
+        }
+
+        .left-panel {
+            flex: 1;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .right-panel {
+            flex: 1.2;
+            padding: 50px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+
+        .welcome-text h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        .welcome-text p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .features {
+            margin-top: 40px;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .feature-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .form-header h2 {
+            color: #f9f9f9;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .form-header p {
+            color: #e6e1e1;
+            font-size: 1rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #f8f8f8;
+            font-size: 0.95rem;
+        }
+
+        .required::after {
+            content: " *";
+            color: #e74c3c;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        input.valid {
+            border-color: #2ecc71;
+        }
+
+        input.invalid {
+            border-color: #e21700;
+        }
+
+        .radio-group, .checkbox-group {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .radio-item, .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .radio-item input, .checkbox-item input {
+            width: auto;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex: 1;
+            min-width: 140px;
+        }
+
+        .btn-primary {
+            background:  #764ba2;
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #764ba2;
+            color: #f7f5f5;
+
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .output {
+            margin-top: 30px;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            border-left: 4px solid #667eea;
+        }
+
+        .output h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .output-data {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .output-item {
+            margin-bottom: 8px;
+        }
+
+        .output-label {
+            font-weight: 600;
+            color: #555;
+        }
+
+        .error {
+            color: #e74c3c;
+            font-size: 0.85rem;
+            margin-top: 5px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .success {
+            color: #2ecc71;
+            font-size: 0.85rem;
+            margin-top: 5px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .phone-format {
+            font-size: 0.8rem;
+            color: #ffffff;
+            margin-top: 5px;
+        }
+
+        .regex-section {
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px solid #e1e5e9;
+        }
+
+        .regex-output {
+            margin-top: 20px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .left-panel {
+                padding: 30px;
+            }
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .button-group {
+                flex-direction: column;
+            }
+            
+            .output-data {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+        <div class="right-panel">
+            <div class="form-header">
+                <h2>Регистрация</h2>
+                <p>Заполните все необходимые поля</p>
+            </div>
+
+            <form id="userForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="firstName" class="required">Имя</label>
+                        <input type="text" id="firstName" name="firstName" placeholder="Введите ваше имя" required
+                               onblur="validateName(this)">
+                        <div class="error" id="firstNameError"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="lastName" class="required">Фамилия</label>
+                        <input type="text" id="lastName" name="lastName" placeholder="Введите вашу фамилию" required
+                               onblur="validateName(this)">
+                        <div class="error" id="lastNameError"></div>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="email" class="required">Email адрес</label>
+                        <input type="email" id="email" name="email" placeholder="example@mail.com" required
+                               onblur="validateEmail(this)">
+                        <div class="error" id="emailError"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Телефон (Беларусь)</label>
+                        <input type="tel" id="phone" name="phone" 
+                               pattern="[\+]\d{1,3}\s?\(\d{2}\)\s?\d{3}-\d{2}-\d{2}"
+                               placeholder="+375(29)123-45-67"
+                               onblur="validatePhone(this)">
+                        <div class="phone-format">Формат: +375(29)123-45-67</div>
+                        <div class="error" id="phoneError"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="country">Страна</label>
+                        <select id="country" name="country">
+                            <option value="">Выберите страну</option>
+                            <option value="by" selected>Беларусь</option>
+                            <option value="ru">Россия</option>
+                            <option value="kz">Казахстан</option>
+                            <option value="ua">Украина</option>
+                            <option value="other">Другая</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label class="required">Пол</label>
+                        <div class="radio-group">
+                            <label class="radio-item">
+                                <input type="radio" name="gender" value="male" required> Мужской
+                            </label>
+                            <label class="radio-item">
+                                <input type="radio" name="gender" value="female"> Женский
+                            </label>
+                        </div>
+                        <div class="error" id="genderError"></div>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>Интересы</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="interests" value="sports"> Спорт
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="interests" value="music"> Музыка
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="interests" value="books"> Книги
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="interests" value="travel"> Путешествия
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="interests" value="tech"> Технологии
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="comments">Комментарий</label>
+                        <textarea id="comments" name="comments" rows="4" placeholder="Ваши дополнительные комментарии..."></textarea>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button type="button" class="btn btn-primary" onclick="getFormData()">Показать данные</button>
+                    <button type="submit" class="btn btn-primary">Отправить форму</button>
+                    <button type="button" class="btn btn-secondary" onclick="validateWithJS()">Проверить валидацию</button>
+                    <button type="button" class="btn btn-secondary" onclick="clearForm()">Очистить форму</button>
+                </div>
+            </form>
+
+            <div class="output" id="output" style="display: none;">
+                <h3>Данные формы:</h3>
+                <div class="output-data" id="outputData"></div>
+            </div>
+
+            <div class="regex-section">
+                <h3>Тестирование регулярных выражений</h3>
+                <div class="form-group">
+                    <label for="testString">Тестовая строка:</label>
+                    <input type="text" id="testString" value="Иван Иванов +375(29)123-45-67 test@example.com">
+                </div>
+                <button type="button" class="btn btn-secondary" onclick="testRegExp()">Тестировать RegExp</button>
+                <div class="regex-output" id="regexpOutput" style="display: none;"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Валидация имени и фамилии
+        function validateName(input) {
+    const value = input.value.trim();
+    const errorElement = document.getElementById(input.id + 'Error');
+    const nameRegex = /^[A-Za-zА-Яа-яЁё]+$/;
+    
+    // Очищаем предыдущие сообщения
+    errorElement.innerHTML = '';
+    input.classList.remove('valid', 'invalid');
+    
+    if (!value) {
+        if (input.hasAttribute('required')) {
+            showError(input.id + 'Error', '✗ Это поле обязательно для заполнения');
+            input.classList.add('invalid');
+        }
+        return false;
+    }
+    
+    if (value.length < 2) {
+        showError(input.id + 'Error', '✗ Минимальная длина - 2 символа');
+        input.classList.add('invalid');
+        return false;
+    }
+    
+    if (value.length > 50) {
+        showError(input.id + 'Error', '✗ Максимальная длина - 50 символов');
+        input.classList.add('invalid');
+        return false;
+    }
+    
+    if (!nameRegex.test(value)) {
+        showError(input.id + 'Error', '✗ Допустимы только буквы (латинские или кириллица)');
+        input.classList.add('invalid');
+        return false;
+    }
+    
+    // Проверка на заглавную первую букву
+    const firstChar = value.charAt(0);
+    if (firstChar !== firstChar.toUpperCase()) {
+        showError(input.id + 'Error', 'ℹ Первая буква должна быть заглавной');
+        input.classList.add('invalid');
+        return false;
+    }
+    
+    // Успешная валидация
+    showSuccess(input.id + 'Error', '✓ Корректное значение');
+    input.classList.add('valid');
+    return true;
+}
+
+        // Валидация email
+        function validateEmail(input) {
+            const value = input.value.trim();
+            const errorElement = document.getElementById(input.id + 'Error');
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            
+            errorElement.innerHTML = '';
+            input.classList.remove('valid', 'invalid');
+            
+            if (!value) {
+                showError(input.id + 'Error', '✗ Email обязателен для заполнения');
+                input.classList.add('invalid');
+                return false;
+            }
+            
+            if (!emailRegex.test(value)) {
+                showError(input.id + 'Error', '✗ Введите корректный email адрес');
+                input.classList.add('invalid');
+                return false;
+            }
+            
+            showSuccess(input.id + 'Error', '✓ Корректный email');
+            input.classList.add('valid');
+            return true;
+        }
+
+        // Валидация белорусского телефона
+        function validatePhone(input) {
+            const value = input.value.trim();
+            const errorElement = document.getElementById(input.id + 'Error');
+            
+            errorElement.innerHTML = '';
+            input.classList.remove('valid', 'invalid');
+            
+            if (!value) {
+                return true; // Телефон не обязателен
+            }
+            
+            // Регулярное выражение для белорусских номеров
+            const phoneRegex = /^\+375\s?\((17|25|29|33|44)\)\s?\d{3}-\d{2}-\d{2}$/;
+            
+            if (!phoneRegex.test(value)) {
+                showError(input.id + 'Error', '✗ Формат: +375(29)123-45-67. Коды: 17, 25, 29, 33, 44');
+                input.classList.add('invalid');
+                return false;
+            }
+            
+            showSuccess(input.id + 'Error', '✓ Корректный номер');
+            input.classList.add('valid');
+            return true;
+        }
+
+        // Задание 1: Получение данных из формы
+        function getFormData() {
+            const form = document.getElementById('userForm');
+            const output = document.getElementById('output');
+            const outputData = document.getElementById('outputData');
+            
+            const formData = {
+                firstName: document.getElementById('firstName').value,
+                lastName: document.getElementById('lastName').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                country: document.getElementById('country').value,
+                gender: document.querySelector('input[name="gender"]:checked')?.value || 'Не указан',
+                interests: Array.from(document.querySelectorAll('input[name="interests"]:checked'))
+                            .map(checkbox => checkbox.value),
+                comments: document.getElementById('comments').value
+            };
+
+            const countryNames = {
+                'ru': 'Россия',
+                'kz': 'Казахстан', 
+                'by': 'Беларусь',
+                'ua': 'Украина',
+                'other': 'Другая'
+            };
+
+            let html = '';
+            html += `<div class="output-item"><span class="output-label">Имя:</span> ${formData.firstName || 'Не указано'}</div>`;
+            html += `<div class="output-item"><span class="output-label">Фамилия:</span> ${formData.lastName || 'Не указано'}</div>`;
+            html += `<div class="output-item"><span class="output-label">Email:</span> ${formData.email || 'Не указан'}</div>`;
+            html += `<div class="output-item"><span class="output-label">Телефон:</span> ${formData.phone || 'Не указан'}</div>`;
+            html += `<div class="output-item"><span class="output-label">Страна:</span> ${countryNames[formData.country] || 'Не указана'}</div>`;
+            html += `<div class="output-item"><span class="output-label">Пол:</span> ${formData.gender === 'male' ? 'Мужской' : formData.gender === 'female' ? 'Женский' : 'Не указан'}</div>`;
+            html += `<div class="output-item"><span class="output-label">Интересы:</span> ${formData.interests.length > 0 ? formData.interests.join(', ') : 'Не указаны'}</div>`;
+            html += `<div class="output-item full-width"><span class="output-label">Комментарий:</span> ${formData.comments || 'Нет комментария'}</div>`;
+            
+            outputData.innerHTML = html;
+            output.style.display = 'block';
+            output.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Задание 2: Валидация формы через JS
+        function validateWithJS() {
+            clearErrors();
+            let isValid = true;
+
+            // Валидация всех полей
+            if (!validateName(document.getElementById('firstName'))) isValid = false;
+            if (!validateName(document.getElementById('lastName'))) isValid = false;
+            if (!validateEmail(document.getElementById('email'))) isValid = false;
+            if (!validatePhone(document.getElementById('phone'))) isValid = false;
+
+            // Проверка пола
+            const gender = document.querySelector('input[name="gender"]:checked');
+            if (!gender) {
+                showError('genderError', '✗ Выберите пол');
+                isValid = false;
+            }
+
+            if (isValid) {
+                alert('✅ Форма валидна! Все данные корректны.');
+                getFormData();
+            } else {
+                alert('❌ В форме есть ошибки. Пожалуйста, исправьте их.');
+            }
+
+            return isValid;
+        }
+
+        // Вспомогательные функции для валидации
+        function showError(elementId, message) {
+            document.getElementById(elementId).innerHTML = message;
+        }
+
+        function showSuccess(elementId, message) {
+            document.getElementById(elementId).innerHTML = message;
+            document.getElementById(elementId).className = 'success';
+        }
+
+        function clearErrors() {
+            const errorElements = document.querySelectorAll('.error, .success');
+            errorElements.forEach(element => {
+                element.innerHTML = '';
+                element.className = 'error';
+            });
+            
+            // Сбрасываем визуальное состояние полей
+            const inputs = document.querySelectorAll('input, select, textarea');
+            inputs.forEach(input => {
+                input.classList.remove('valid', 'invalid');
+            });
+        }
+
+        function clearForm() {
+            document.getElementById('userForm').reset();
+            clearErrors();
+            document.getElementById('output').style.display = 'none';
+            document.getElementById('regexpOutput').style.display = 'none';
+        }
+
+        // Обработка отправки формы (HTML5 валидация)
+        document.getElementById('userForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            if (validateWithJS()) {
+                alert('✅ Форма успешно отправлена!');
+                // Здесь обычно отправка данных на сервер
+            }
+        });
+
+        // Задание 3: Работа с RegExp
+        function testRegExp() {
+            const testString = document.getElementById('testString').value;
+            const output = document.getElementById('regexpOutput');
+            let html = '<h4>Результаты работы с RegExp:</h4>';
+
+            // Демонстрация регулярных выражений для валидации
+            const nameRegex = /^[A-Za-zА-Яа-яЁё\s\-']+$/;
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            const belarusPhoneRegex = /^\+375\s?\((17|25|29|33|44)\)\s?\d{3}-\d{2}-\d{2}$/;
+
+            html += `<p><strong>Валидация имени:</strong> ${nameRegex.test('Иван')} (для "Иван")</p>`;
+            html += `<p><strong>Валидация email:</strong> ${emailRegex.test('test@example.com')} (для "test@example.com")</p>`;
+            html += `<p><strong>Валидация телефона:</strong> ${belarusPhoneRegex.test('+375(29)123-45-67')} (для "+375(29)123-45-67")</p>`;
+
+            // Поиск всех белорусских номеров в строке
+            const phoneMatches = testString.match(/\+375\s?\((17|25|29|33|44)\)\s?\d{3}-\d{2}-\d{2}/g);
+            html += `<p><strong>Найденные номера:</strong> ${phoneMatches ? phoneMatches.join(', ') : 'нет'}</p>`;
+
+            // Поиск email в строке
+            const emailMatches = testString.match(/[^\s@]+@[^\s@]+\.[^\s@]+/g);
+            html += `<p><strong>Найденные email:</strong> ${emailMatches ? emailMatches.join(', ') : 'нет'}</p>`;
+
+            // Замена номеров телефонов
+            const maskedPhones = testString.replace(/\+375\s?\((17|25|29|33|44)\)\s?\d{3}-\d{2}-\d{2}/g, '***');
+            html += `<p><strong>Маскировка номеров:</strong> "${maskedPhones}"</p>`;
+
+            output.innerHTML = html;
+            output.style.display = 'block';
+            output.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Инициализация - Беларусь выбрана по умолчанию
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('country').value = 'by';
+        });
+    </script>
+    <script src="18LRz2.js"></script>
+</body>
+</html>

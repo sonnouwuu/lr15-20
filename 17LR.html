@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Примеры работы с событиями JavaScript</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            max-width: 2000px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #ffffff;
+            color: #000000;
+
+        }        
+        h1 {
+           
+            color: #000000;
+        }
+              
+        .code-block {
+            padding: 15px;
+            margin: 15px 0;
+            white-space: pre-wrap;
+            overflow-x: auto;
+        }    
+        .demo-area {
+            padding: 15px;
+            margin: 15px 0;
+        }
+        
+        button, input[type="button"] {
+            background-color: #142633;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 0%;
+            cursor: pointer;
+            margin: 5px;
+            transition: background-color 0.3s;
+        }
+        
+        div { margin: 10px 0; padding: 10px; border: 1px solid #ccc; }
+        .div-example {
+            margin: 0px;
+            padding: 0px;
+           
+        }
+        
+        .p-example {
+            margin: 0px;
+            padding: 0px;
+      
+            cursor: pointer;
+        }
+        
+        .highlight {
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Примеры работы с событиями JavaScript</h1>
+    
+    <!-- Пример 1 -->
+    <div class="example">
+        <h2><span class="example-number">1</span> Использование атрибута HTML</h2>
+        <div class="code-block">&lt;input value="Нажми меня" onclick="alert('Клик!')" type="button"&gt;</div>
+        <div class="demo-area">
+            <p>Нажмите на кнопку ниже:</p>
+            <input value="Нажми меня" onclick="alert('Клик!')" type="button">
+        </div>
+        <div class="explanation">
+            Обработчик события назначен прямо в HTML-разметке с помощью атрибута <span class="highlight">onclick</span>.
+        </div>
+    </div>
+    
+    <!-- Пример 2 -->
+    <div class="example">
+        <h2><span class="example-number">2</span> Использование функции</h2>
+        <div class="code-block">&lt;script&gt;
+function countRabbits() {
+    for(let i=1; i&lt;=3; i++) {
+        alert("Кролик номер " + i);
+    }
+}
+&lt;/script&gt;
+
+&lt;input type="button" onclick="countRabbits()" value="Считать кроликов!"&gt;</div>
+        <div class="demo-area">
+            <p>Нажмите на кнопку ниже:</p>
+            <input type="button" onclick="countRabbits()" value="Считать кроликов!">
+        </div>
+        <div class="explanation">
+            Логика обработки события вынесена в отдельную функцию <span class="highlight">countRabbits()</span>, которая вызывается из атрибута.
+        </div>
+    </div>
+    
+    <!-- Пример 3 -->
+    <div class="example">
+        <h2><span class="example-number">3</span> Использование свойства DOM-объекта</h2>
+        <div class="code-block">&lt;input id="elem" type="button" value="Нажми меня!"&gt;
+&lt;script&gt;
+elem.onclick = function() {
+    alert('Спасибо');
+};
+&lt;/script&gt;</div>
+        <div class="demo-area">
+            <p>Нажмите на кнопку ниже:</p>
+            <input id="elem3" type="button" value="Нажми меня!">
+        </div>
+        <div class="explanation">
+            Обработчик назначается через JavaScript, обращаясь к свойству <span class="highlight">onclick</span> DOM-элемента.
+        </div>
+    </div>
+    
+    <!-- Пример 4 -->
+    <div class="example">
+        <h2><span class="example-number">4</span> Доступ к элементу через this</h2>
+        <div class="code-block">&lt;button onclick="alert(this.innerHTML)"&gt;Нажми меня&lt;/button&gt;</div>
+        <div class="demo-area">
+            <p>Нажмите на кнопку ниже:</p>
+            <button onclick="alert(this.innerHTML)">Нажми меня</button>
+        </div>
+        <div class="explanation">
+            Внутри обработчика события <span class="highlight">this</span> ссылается на текущий элемент.
+        </div>
+    </div>
+    
+    <!-- Пример 5 -->
+    <div class="example">
+        <h2><span class="example-number">5</span> Метод addEventListener</h2>
+        <div class="code-block">&lt;input id="elem" type="button" value="Нажми меня"/&gt;
+&lt;script&gt;
+function handler1() {
+    alert('Спасибо!');
+};
+
+function handler2() {
+    alert('Спасибо ещё раз!');
+}
+
+elem.onclick = () => alert("Привет");
+elem.addEventListener("click", handler1);
+elem.addEventListener("click", handler2);
+&lt;/script&gt;</div>
+        <div class="demo-area">
+            <p>Нажмите на кнопку ниже (сработают несколько обработчиков):</p>
+            <input id="elem5" type="button" value="Нажми меня">
+            
+        </div>
+        <div class="explanation">
+            <span class="highlight">addEventListener</span> позволяет добавить несколько обработчиков на одно событие одного элемента.
+        </div>
+    </div>
+    
+    <!-- Пример 6 -->
+    <div class="example">
+        <h2><span class="example-number">6</span> Удаление обработчика removeEventListener</h2>
+        <div class="code-block">function handler() {
+    alert('Спасибо!');
+}
+
+input.addEventListener("click", handler);
+// ....
+input.removeEventListener("click", handler);</div>
+        <div class="demo-area">
+            <p>Нажмите на кнопку ниже, затем удалите обработчик и попробуйте снова:</p>
+            <input id="elem6" type="button" value="Нажми меня">
+            <p><button id="addHandler6">Добавить обработчик</button>
+            <button id="removeHandler6">Удалить обработчик</button></p>
+        </div>
+        <div class="explanation">
+            Для удаления обработчика нужно передать <span class="highlight">ту же самую функцию</span>, что и при добавлении.
+        </div>
+    </div>
+    
+    <!-- Пример 7 -->
+    <div class="example">
+        <h2><span class="example-number">7</span> Всплытие событий</h2>
+        <div class="code-block">&lt;form onclick="alert('form')"&gt;FORM
+    &lt;div onclick="alert('div')"&gt;DIV
+        &lt;p onclick="alert('p')"&gt;P&lt;/p&gt;
+    &lt;/div&gt;
+&lt;/form&gt;</div>
+        <div class="demo-area">
+            <p>Кликните на разных элементах ниже, чтобы увидеть всплытие событий:</p>
+            <form class="form-example" onclick="alert('form')">FORM
+                <div class="div-example" onclick="alert('div')">DIV
+                    <p class="p-example" onclick="alert('p')">P (кликните здесь)</p>
+                </div>
+            </form>
+        </div>
+        <div class="explanation">
+            События "всплывают" от внутреннего элемента вверх через родителей. При клике на P вы увидите: p → div → form.
+        </div>
+    </div>
+    
+    <!-- Пример 8 -->
+    <div class="example">
+        <h2><span class="example-number">8</span> Прекращение всплытия</h2>
+        <div class="code-block">&lt;body onclick="alert('сюда всплытие не дойдёт')"&gt;
+    &lt;button onclick="event.stopPropagation()"&gt;Кликни меня&lt;/button&gt;
+&lt;/body&gt;</div>
+        <div class="demo-area" id="demo8" onclick="alert('Демо-область (всплытие сюда не дойдет)')">
+            <p>Кликните на кнопку ниже (всплытие будет остановлено):</p>
+            <button onclick="event.stopPropagation()">Кликни меня</button>
+            <p>А теперь кликните на этой области (сработает обработчик области):</p>
+        </div>
+        <div class="explanation">
+            <span class="highlight">event.stopPropagation()</span> останавливает всплытие события, поэтому обработчики родительских элементов не срабатывают.
+        </div>
+    </div>
+
+    <script>
+        // Пример 3: Использование свойства DOM-объекта
+        document.getElementById('elem3').onclick = function() {
+            alert('Спасибо');
+        };
+        
+        // Пример 2: Функция для подсчета кроликов
+        function countRabbits() {
+            for(let i=1; i<=3; i++) {
+                alert("Кролик номер " + i);
+            }
+        }
+        
+        // Пример 5: Метод addEventListener
+        const elem5 = document.getElementById('elem5');
+        
+        function handler1() {
+            alert('Спасибо!');
+        }
+        
+        function handler2() {
+            alert('Спасибо ещё раз!');
+        }
+        
+        // Назначаем обработчики
+        elem5.onclick = () => alert("Привет");
+        elem5.addEventListener("click", handler1);
+        elem5.addEventListener("click", handler2);
+        
+        // Кнопки для удаления обработчиков в примере 5
+      
+        
+        // Пример 6: Удаление обработчика removeEventListener
+        const elem6 = document.getElementById('elem6');
+        
+        function handler6() {
+            alert('Спасибо!');
+        }
+        
+        document.getElementById('addHandler6').addEventListener('click', function() {
+            elem6.addEventListener("click", handler6);
+            alert('Обработчик добавлен');
+        });
+        
+        document.getElementById('removeHandler6').addEventListener('click', function() {
+            elem6.removeEventListener("click", handler6);
+            alert('Обработчик удален');
+        });
+    </script>
+      <a href="17LR2.html">Перейти на страницу 2</a>
+    
+   
+</body>
+</html>
